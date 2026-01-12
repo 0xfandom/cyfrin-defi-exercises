@@ -40,6 +40,10 @@ contract CurveV1RemoveLiquidityTest is Test {
         ];
 
         // Write your code here
+        pool.remove_liquidity(
+            lp.balanceOf(address(this)),
+            [uint256(1), uint256(1), uint256(1)]
+        );
 
         uint256[3] memory balsAfter = [
             dai.balanceOf(address(this)),
@@ -73,6 +77,11 @@ contract CurveV1RemoveLiquidityTest is Test {
         ];
 
         // Write your code here
+        pool.remove_liquidity_one_coin(
+            lp.balanceOf(address(this)),
+            0,
+            0
+        );
 
         uint256[3] memory balsAfter = [
             dai.balanceOf(address(this)),
