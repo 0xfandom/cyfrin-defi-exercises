@@ -35,7 +35,8 @@ contract CurveV1SwapTest is Test {
     function test_exchange() public {
         // Swap DAI to USDC
         // Write your code here
-
+        pool.exchange(0, 1, 1e6 * 1e18, 0.999 * 1e6 * 1e6);
+       
         uint256 bal = usdc.balanceOf(address(this));
         console2.log("USDC balance %e", bal);
         assertGt(bal, 0, "USDC balance = 0");
